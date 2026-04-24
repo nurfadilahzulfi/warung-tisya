@@ -15,7 +15,7 @@ export const menuItems = [
     { id: 14, name: 'Mieso Bakso', desc: 'Mieso kuah hangat dengan bakso sapi kenyal dan taburan bawang goreng.', image: '/images/mieso-bakso.jpeg', cat: 'Makanan', badge: null },
     { id: 15, name: 'Nasi Goreng Ayam', desc: 'Nasi goreng dengan potongan ayam, telur, dan bumbu rahasia dapur kami.', image: '/images/nasi-goreng-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
     { id: 16, name: 'Nasi Goreng', desc: 'Nasi goreng klasik dengan telur, sayuran, dan kecap manis pilihan.', image: '/images/nasi-goreng.jpeg', cat: 'Makanan', badge: null },
-    { id: 17, name: 'Perkedel Kentang', desc: 'Perkedel kentang goreng renyah di luar, lembut dan gurih di dalam.', image: '/images/perkedel-kentang.jpeg', cat: 'Snack', badge: null },
+    { id: 17, name: 'Perkedel Kentang', desc: 'Perkedel kentang goreng renyah di luar, lembut dan gurih di dalam.', image: '/images/perkedel-kentang.jpeg', cat: 'Cemilan', badge: null },
     { id: 18, name: 'Sate Kerang', desc: 'Sate kerang bumbu kacang pedas manis, dibakar sempurna dan gurih.', image: '/images/sate-kerang.jpeg', cat: 'Makanan', badge: null },
     { id: 19, name: 'Aneka Jus Segar', desc: 'Pilihan jus buah segar tanpa pengawet, menyehatkan dan menyegarkan.', image: '/images/aneka-jus.jpeg', cat: 'Minuman', badge: 'Favorit' },
 ]
@@ -36,4 +36,4 @@ export const testimonials = [
     { name: 'Yusuf Hakim', loc: 'Lhokseumawe, Aceh', avatar: '🙌', text: 'Pelayanannya ramah, makanannya konsisten enak setiap hari. Recommended banget buat yang di Lhokseumawe!' },
 ]
 
-export const categories = ['Semua', 'Makanan', 'Minuman', 'Snack']
+export const categories = ['Semua', 'Makanan', 'Minuman', 'Cemilan']

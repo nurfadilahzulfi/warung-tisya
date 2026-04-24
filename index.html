@@ -496,14 +496,45 @@
       background: var(--red);
       color: #fff;
       border-radius: 50px;
-      padding: 3px 10px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .card-badge.best-seller {
+      background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+      animation: badge-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badge-pulse {
+
+      0%,
+      100% {
+        transform: scale(1) rotate(-2deg);
+        box-shadow: 0 6px 16px rgba(255, 75, 43, 0.3);
+      }
+
+      50% {
+        transform: scale(1.08) rotate(2deg);
+        box-shadow: 0 10px 24px rgba(255, 75, 43, 0.6);
+      }
     }
 
     .badge-new {
       background: var(--green);
+    }
+
+    .card-badge.badge-spesial {
+      background: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+      box-shadow: 0 6px 16px rgba(230, 126, 34, 0.3);
     }
 
     .card-body {
@@ -774,6 +805,178 @@
     .bg-dessert {
       background: linear-gradient(135deg, #F3E8FE 0%, #DDB8F0 100%);
     }
+
+    /* ── DELIVERY SECTION ── */
+    .delivery-section {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 5vw;
+    }
+
+    .delivery-section::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 137, 58, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .delivery-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .delivery-icon-wrap {
+      flex-shrink: 0;
+    }
+
+    .delivery-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 28px;
+      background: rgba(212, 137, 58, 0.2);
+      border: 2px solid rgba(212, 137, 58, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    .delivery-content {
+      flex: 1;
+    }
+
+    .delivery-content .section-label {
+      color: var(--amber-light);
+    }
+
+    .delivery-content .section-title {
+      color: #fff;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    }
+
+    .delivery-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      max-width: 540px;
+    }
+
+    .courier-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .courier-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      transition: all 0.25s;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+    .courier-card:hover {
+      background: rgba(212, 137, 58, 0.2);
+      border-color: rgba(212, 137, 58, 0.5);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .courier-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(212, 137, 58, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .courier-info {
+      flex: 1;
+    }
+
+    .courier-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .courier-phone {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .courier-wa {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #25D366;
+      background: rgba(37, 211, 102, 0.12);
+      border-radius: 20px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .delivery-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    }
+
+    .delivery-wa-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5);
+    }
+
+    @media (max-width: 700px) {
+      .delivery-inner {
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .delivery-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2.4rem;
+      }
+
+      .courier-list {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -785,6 +988,7 @@
       <a class="nav-logo" href="#"><span class="logo-dot"></span>Warung Tisya</a>
       <ul class="nav-links">
         <li><a href="#menu">Menu</a></li>
+        <li><a href="#delivery">Delivery</a></li>
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
@@ -798,6 +1002,7 @@
     <div class="mobile-menu" :class="{open: mobileOpen}">
       <span class="mobile-close" @click="mobileOpen=false">✕</span>
       <a href="#menu" @click="mobileOpen=false">Menu</a>
+      <a href="#delivery" @click="mobileOpen=false">Delivery</a>
       <a href="#tentang" @click="mobileOpen=false">Tentang</a>
       <a href="#kontak" @click="mobileOpen=false">Kontak</a>
     </div>
@@ -855,6 +1060,62 @@
       </div>
     </section>
 
+    <!-- DELIVERY ONLINE -->
+    <section id="delivery" class="delivery-section">
+      <div class="delivery-inner">
+        <div class="delivery-icon-wrap">
+          <div class="delivery-icon">🛵</div>
+        </div>
+        <div class="delivery-content">
+          <div class="section-label" style="margin-bottom:8px;">Pesan Antar</div>
+          <h2 class="section-title" style="margin-bottom:12px;">Delivery Online</h2>
+          <p class="delivery-desc">
+            Khusus yang mau pesan antar makanan kami, bisa hubungi salah satu kurir kami di bawah ini ya kak!
+            Ongkir ditanggung pembeli 🙏
+          </p>
+
+          <div class="courier-list">
+            <a href="https://wa.me/6285745717134" target="_blank" class="courier-card">
+              <div class="courier-avatar">🧑‍🦱</div>
+              <div class="courier-info">
+                <div class="courier-name">Bang Bayu</div>
+                <div class="courier-phone">+62 857-4571-7134</div>
+              </div>
+              <div class="courier-wa"><span>💬</span> WhatsApp</div>
+            </a>
+            <a href="https://wa.me/6282163394041" target="_blank" class="courier-card">
+              <div class="courier-avatar">👨</div>
+              <div class="courier-info">
+                <div class="courier-name">Bang Eki</div>
+                <div class="courier-phone">+62 821-6339-4041</div>
+              </div>
+              <div class="courier-wa"><span>💬</span> WhatsApp</div>
+            </a>
+            <a href="https://wa.me/6281263703625" target="_blank" class="courier-card">
+              <div class="courier-avatar">🧔</div>
+              <div class="courier-info">
+                <div class="courier-name">Bang Adi</div>
+                <div class="courier-phone">+62 812-6370-3625</div>
+              </div>
+              <div class="courier-wa"><span>💬</span> WhatsApp</div>
+            </a>
+            <a href="https://wa.me/628950392929" target="_blank" class="courier-card">
+              <div class="courier-avatar">👦</div>
+              <div class="courier-info">
+                <div class="courier-name">Bang Janri</div>
+                <div class="courier-phone">+62 895-0392-9293</div>
+              </div>
+              <div class="courier-wa"><span>💬</span> WhatsApp</div>
+            </a>
+          </div>
+
+          <a href="https://wa.me/p/26324209910571686/6281377115707" target="_blank" class="delivery-wa-btn">
+            🛍️ Lihat Item di WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- MENU -->
     <section id="menu" style="background: var(--amber-pale);">
       <div class="section-header">
@@ -870,7 +1131,12 @@
         <div class="menu-card" v-for="item in filteredMenu" :key="item.id">
           <div class="card-img">
             <img :src="item.image" :alt="item.name">
-            <span v-if="item.badge" class="card-badge" :class="item.badge==='Baru'?'badge-new':''">{{item.badge}}</span>
+            <span v-if="item.badge" class="card-badge"
+              :class="{ 'badge-new': item.badge==='Baru', 'best-seller': item.badge==='Best Seller', 'badge-spesial': item.badge==='Spesial' }">
+              <span v-if="item.badge==='Best Seller'">🔥</span>
+              <span v-if="item.badge==='Spesial'">⭐</span>
+              {{item.badge}}
+            </span>
           </div>
           <div class="card-body">
             <div class="card-name">{{item.name}}</div>
@@ -908,7 +1174,7 @@
       <div class="contact-grid">
         <div class="contact-brand">
           <div class="brand-name">Warung Tisya</div>
-          <p>Menyajikan cita rasa rumahan khas Nusantara sejak 2014. Kami percaya bahwa makanan yang baik adalah makanan
+          <p>Menyajikan cita rasa rumahan khas Nusantara sejak 2018. Kami percaya bahwa makanan yang baik adalah makanan
             yang dibuat dengan bahan segar dan penuh kasih sayang.</p>
           <div class="socials">
             <div class="social-btn">📸</div>
@@ -952,62 +1218,55 @@
           scrolled: false,
           mobileOpen: false,
           activeCategory: 'Semua',
-          categories: ['Semua', 'Makanan', 'Minuman', 'Snack'],
+          categories: ['Semua', 'Makanan', 'Minuman', 'Cemilan'],
           features: [
             { icon: '🌿', title: 'Bahan Segar Setiap Hari', desc: 'Kami menggunakan sayuran dan daging segar yang dipilih langsung dari pasar setiap pagi.' },
             { icon: '👩‍🍳', title: 'Dimasak Dengan Cinta', desc: 'Resep turun-temurun yang dijaga keasliannya oleh tim koki berpengalaman kami.' },
-            { icon: '🚴', title: 'GOPER', desc: 'Pengiriman pesanan diantar dengan cepat dan tepat waktu.' },
+            { icon: '🚴', title: 'Delivery', desc: 'Pengiriman pesanan diantar dengan cepat dan tepat waktu.' },
             { icon: '💳', title: 'Bayar Apa Saja', desc: 'Menerima semua metode pembayaran: QRIS, transfer bank, e-wallet, dan tunai.' },
           ],
           menu: [
-            { id: 1, name: 'Ayam Pecak', desc: 'Ayam goreng dengan bumbu pecak pedas khas yang kaya rempah.', image: '/images/ayam-pecak.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 24, name: 'Soto Kambing', desc: 'Soto kambing khas Nusantara dengan kuah santan nan gurih dan kaya rempah, dimasak perlahan untuk menghasilkan rasa yang dalam dan aromatik. Potongan daging kambing yang empuk dipadukan dengan kaldu bening berbumbu khas medan, disajikan bersama irisan tomat segar, daun bawang, seledri, serta taburan bawang goreng yang harum. Dilengkapi perasan jeruk nipis dan sambal untuk sensasi rasa yang lebih segar dan menggugah selera.', image: '/images/soto-kambing.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 27, name: 'Soto Ayam', desc: 'Soto ayam dengan kuah santan bumbu kuning khas medan', image: '/images/soto-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 28, name: 'Soto Lembu', desc: 'Soto lembu dengan kuah bening gurih hasil racikan rempah pilihan, dimasak perlahan untuk menghasilkan cita rasa yang dalam dan kaya. Potongan daging sapi empuk dipadukan dengan soun, kol, irisan tomat, dan taburan bawang goreng yang harum. Disajikan hangat dengan perasan jeruk nipis dan sambal untuk menambah kesegaran dan kelezatan.', image: '/images/soto-lembu.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 20, name: 'Sop Ayam', desc: 'Sup ayam hangat dengan sayuran segar dan kaldu bening yang gurih.', image: '/images/sop-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 21, name: 'Sop Kambing', desc: 'Sup kambing dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-kambing.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 22, name: 'Sop Sapi(LEMBU)', desc: 'Sup sapi(lembu) dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-sapi.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 23, name: 'Sop Stengkel Lembu', desc: 'Sop stengkel lembu dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-stengkel-lembu.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 1, name: 'Ayam Pecak', desc: 'Ayam goreng dengan bumbu pecak pedas khas yang kaya rempah.', image: '/images/ayam-pecak.jpeg', cat: 'Makanan', badge: null },
             { id: 2, name: 'Ayam Penyet', desc: 'Ayam goreng dipenyet dengan sambal terasi dan lalapan segar.', image: '/images/ayam-penyet.jpeg', cat: 'Makanan', badge: null },
-            { id: 3, name: 'Bakso', desc: 'Bakso sapi kenyal dalam kuah kaldu gurih dengan mie dan tahu.', image: '/images/bakso.jpeg', cat: 'Makanan', badge: null },
-            { id: 4, name: 'Ceker Mercon', desc: 'Ceker ayam pedas level tinggi, empuk dan meresap bumbunya.', image: '/images/ceker-mercon.jpeg', cat: 'Makanan', badge: 'Spesial' },
-            { id: 5, name: 'Gulai Babat', desc: 'Babat sapi dimasak dengan kuah gulai santan kental dan rempah.', image: '/images/gulai-babat(daging).jpeg', cat: 'Makanan', badge: null },
-            { id: 6, name: 'Ifumie Goreng', desc: 'Mie krispy dengan tumisan sayuran dan bumbu spesial yang gurih.', image: '/images/ifumie-goreng.jpeg', cat: 'Makanan', badge: null },
-            { id: 7, name: 'Ifumie Goreng Spesial', desc: 'Versi spesial ifumie goreng dengan topping extra dan saus tiram.', image: '/images/ifumie-goreng(2).jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 8, name: 'Ikan Nila Goreng', desc: 'Ikan nila segar digoreng garing, disajikan dengan sambal dan lalapan.', image: '/images/ikan-nila-goreng.jpeg', cat: 'Makanan', badge: null },
-            { id: 9, name: 'Indomie Goreng + Ayam', desc: 'Indomie goreng spesial dengan topping ayam suwir dan telur mata sapi.', image: '/images/indomie-goreng+ayam.jpeg', cat: 'Makanan', badge: null },
-            { id: 10, name: 'Indomie Kuah Nyemek', desc: 'Indomie kuah dengan kuah sedikit nyemek, pedas gurih dan nikmat.', image: '/images/indomie-kuah(nyemek).jpeg', cat: 'Makanan', badge: null },
-            { id: 11, name: 'Kari Kambing', desc: 'Daging kambing empuk dalam kuah kari kuning kaya rempah pilihan.', image: '/images/kari-kambing.jpeg', cat: 'Makanan', badge: 'Spesial' },
-            { id: 12, name: 'Mie Ayam Bakso', desc: 'Mie ayam kenyal dengan topping bakso sapi dan kuah kaldu hangat.', image: '/images/mie-ayam-bakso.jpeg', cat: 'Makanan', badge: null },
-            { id: 13, name: 'Mieso Ayam', desc: 'Mieso kuah dengan ayam suwir lembut dan bumbu rempah khas.', image: '/images/mieso-ayam.jpeg', cat: 'Makanan', badge: null },
-            { id: 14, name: 'Mieso Bakso', desc: 'Mieso kuah hangat dengan bakso sapi kenyal dan taburan bawang goreng.', image: '/images/mieso-bakso.jpeg', cat: 'Makanan', badge: null },
-            { id: 15, name: 'Nasi Goreng Ayam', desc: 'Nasi goreng dengan potongan ayam, telur, dan bumbu rahasia dapur kami.', image: '/images/nasi-goreng-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 16, name: 'Nasi Goreng', desc: 'Nasi goreng klasik dengan telur, sayuran, dan kecap manis pilihan.', image: '/images/nasi-goreng.jpeg', cat: 'Makanan', badge: null },
-            { id: 17, name: 'Perkedel Kentang', desc: 'Perkedel kentang goreng renyah di luar, lembut dan gurih di dalam.', image: '/images/perkedel-kentang.jpeg', cat: 'Snack', badge: null },
-            { id: 18, name: 'Sate Kerang', desc: 'Sate kerang bumbu kacang pedas manis, dibakar sempurna dan gurih.', image: '/images/sate-kerang.jpeg', cat: 'Makanan', badge: null },
-            { id: 19, name: 'Sate Telur Puyuh', desc: 'Sate telur puyuh bumbu sederhana tapi nikmat dan gurih.', image: '/images/sate-telur-puyuh.jpeg', cat: 'Makanan', badge: null },
-            { id: 20, name: 'Sop Ayam', desc: 'Sup ayam hangat dengan sayuran segar dan kaldu bening yang gurih.', image: '/images/sop-ayam.jpeg', cat: 'Makanan', badge: null },
-            { id: 21, name: 'Sop Kambing', desc: 'Sup kambing dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-kambing.jpeg', cat: 'Makanan', badge: null },
-            { id: 22, name: 'Sop Sapi(LEMBU)', desc: 'Sup sapi(lembu) dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-sapi.jpeg', cat: 'Makanan', badge: null },
-            { id: 23, name: 'Sop Stengkel Lembu', desc: 'Sop stengkel lembu dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-stengkel-lembu.jpeg', cat: 'Makanan', badge: null },
-            { id: 24, name: 'Soto Kambing', desc: 'Soto kambing khas Nusantara dengan kuah gurih dan kaya rempah, dimasak perlahan untuk menghasilkan rasa yang dalam dan aromatik. Potongan daging kambing yang empuk dipadukan dengan kaldu bening berbumbu khas, disajikan bersama irisan tomat segar, daun bawang, seledri, serta taburan bawang goreng yang harum. Dilengkapi perasan jeruk nipis dan sambal untuk sensasi rasa yang lebih segar dan menggugah selera.', image: '/images/soto-kambing.jpeg', cat: 'Makanan', badge: null },
             { id: 25, name: 'Tongseng Ayam', desc: 'Tongseng ayam dengan kuah santan kental berbumbu rempah yang meresap sempurna ke dalam daging ayam. Rasanya gurih, manis, dan sedikit pedas, dipadukan dengan kol renyah dan tomat segar yang bikin setiap suapan makin nikmat. Hangat, kaya rasa, dan bikin nagih dari suapan pertama.', image: '/images/tongseng-ayam.jpeg', cat: 'Makanan', badge: null },
             { id: 26, name: 'Tongseng Daging Lembu dan Kambing', desc: 'Tongseng lembu dan kambing dengan kuah santan gurih kaya rempah, dimasak hingga daging empuk dan bumbu meresap sempurna. Dipadukan dengan kol dan tomat segar, menghasilkan rasa manis, gurih, dan sedikit pedas yang seimbang. Disajikan hangat dengan taburan bawang goreng yang harum dan menggugah selera.', image: '/images/tongseng(daging-lembu&kambing).jpeg', cat: 'Makanan', badge: null },
-            { id: 27, name: 'Soto Ayam', desc: 'Soto ayam khas Indonesia dengan kuah kuning gurih dari racikan rempah pilihan. Disajikan dengan suwiran ayam empuk, soun, irisan telur, kol, dan taburan bawang goreng yang harum. Dilengkapi perasan jeruk nipis dan sambal untuk menambah kesegaran dan cita rasa.', image: '/images/soto-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 28, name: 'Soto Lembu', desc: 'Soto lembu dengan kuah bening gurih hasil racikan rempah pilihan, dimasak perlahan untuk menghasilkan cita rasa yang dalam dan kaya. Potongan daging sapi empuk dipadukan dengan soun, kol, irisan tomat, dan taburan bawang goreng yang harum. Disajikan hangat dengan perasan jeruk nipis dan sambal untuk menambah kesegaran dan kelezatan.', image: '/images/soto-lembu.jpeg', cat: 'Makanan', badge: null },
-            { id: 29, name: 'Jus Alpukat', desc: 'Jus alpukat segar dengan tekstur lembut dan creamy, dibuat dari buah alpukat pilihan yang matang sempurna. Dipadukan dengan susu dan sentuhan manis yang pas, menghasilkan rasa gurih dan menyegarkan. Disajikan dingin, cocok untuk menemani hidangan atau dinikmati kapan saja.', image: '/images/jus-alpukat.jpeg', cat: 'Minuman', badge: null },
-            { id: 30, name: 'Jus Apel', desc: 'Jus apel segar dari buah pilihan dengan rasa manis alami dan sedikit asam yang menyegarkan. Dibuat tanpa tambahan berlebihan, menjaga kesegaran dan nutrisi alami dalam setiap tegukan. Disajikan dingin, cocok untuk melepas dahaga dan menemani berbagai hidangan.', image: '/images/jus-apel.jpeg', cat: 'Minuman', badge: null },
-            { id: 31, name: 'Jus Buah Naga', desc: 'Jus buah naga segar dengan warna alami yang menarik dan rasa manis ringan yang menyegarkan. Dibuat dari buah naga pilihan dengan tekstur lembut dan juicy, cocok dinikmati saat cuaca panas atau sebagai pelengkap hidangan. Disajikan dingin untuk sensasi yang lebih segar.', image: '/images/jus-buah-naga.jpeg', cat: 'Minuman', badge: null },
-            { id: 32, name: 'Jus Buah Pir', desc: 'Jus pir segar, manis alami, ringan, dan menyegarkan.', image: '/images/jus-buah-pir.jpeg', cat: 'Minuman', badge: null },
-            { id: 33, name: 'Jus Jeruk', desc: 'Jus jeruk segar, manis-asam menyegarkan, dingin dan bikin lega.', image: '/images/jus-jeruk.jpeg', cat: 'Minuman', badge: null },
-            { id: 34, name: 'Jus Mangga', desc: 'Jus mangga kental, manis alami, dingin, dan menyegarkan.', image: '/images/jus-mangga.jpeg', cat: 'Minuman', badge: null },
-            { id: 35, name: 'Jus Nanas', desc: 'Jus nanas segar, manis-asam, dingin dan menyegarkan.', image: '/images/jus-nanas.jpeg', cat: 'Minuman', badge: null },
-            { id: 36, name: 'Jus Wortel', desc: 'Jus wortel segar, manis alami, sehat, dan menyegarkan.', image: '/images/jus-wortel.jpeg', cat: 'Minuman', badge: null },
+            { id: 11, name: 'Kari Kambing', desc: 'Daging kambing empuk dalam kuah kari kuning kaya rempah pilihan.', image: '/images/kari-kambing.jpeg', cat: 'Makanan', badge: null },
+            { id: 5, name: 'Gulai Babat', desc: 'Babat sapi dimasak dengan kuah gulai santan kental dan rempah.', image: '/images/gulai-babat(daging).jpeg', cat: 'Makanan', badge: null },
+            { id: 8, name: 'Ikan Nila Goreng', desc: 'Ikan nila segar digoreng garing, disajikan dengan sambal dan lalapan.', image: '/images/ikan-nila-goreng.jpeg', cat: 'Makanan', badge: null },
+            { id: 3, name: 'Bakso', desc: 'Bakso sapi kenyal dalam kuah kaldu gurih dengan mie dan tahu.', image: '/images/bakso.jpeg', cat: 'Makanan', badge: null },
+            { id: 13, name: 'Mieso Ayam', desc: 'Mieso kuah dengan ayam suwir lembut dan bumbu rempah khas.', image: '/images/mieso-ayam.jpeg', cat: 'Makanan', badge: null },
+            { id: 14, name: 'Mieso Bakso', desc: 'Mieso kuah hangat dengan bakso sapi kenyal dan taburan bawang goreng.', image: '/images/mieso-bakso.jpeg', cat: 'Makanan', badge: null },
+            { id: 12, name: 'Mie Ayam Bakso', desc: 'Mie ayam kenyal dengan topping bakso sapi dan kuah kaldu hangat.', image: '/images/mie-ayam-bakso.jpeg', cat: 'Makanan', badge: null },
+            { id: 15, name: 'Nasi Goreng Ayam', desc: 'Nasi goreng dengan potongan ayam, telur, dan bumbu rahasia dapur kami.', image: '/images/nasi-goreng-ayam.jpeg', cat: 'Makanan', badge: null },
+            { id: 16, name: 'Nasi Goreng', desc: 'Nasi goreng klasik dengan telur, sayuran, dan kecap manis pilihan.', image: '/images/nasi-goreng.jpeg', cat: 'Makanan', badge: null },
+            { id: 9, name: 'Indomie Goreng + Ayam', desc: 'Indomie goreng spesial dengan topping ayam suwir dan telur mata sapi.', image: '/images/indomie-goreng+ayam.jpeg', cat: 'Makanan', badge: null },
+            { id: 10, name: 'Indomie Kuah Nyemek', desc: 'Indomie kuah dengan kuah sedikit nyemek, pedas gurih dan nikmat.', image: '/images/indomie-kuah(nyemek).jpeg', cat: 'Makanan', badge: null },
+            { id: 6, name: 'Ifumie Goreng', desc: 'Mie krispy dengan tumisan sayuran dan bumbu spesial yang gurih.', image: '/images/ifumie-goreng.jpeg', cat: 'Makanan', badge: null },
+            { id: 7, name: 'Ifumie Goreng Spesial', desc: 'Versi spesial ifumie goreng dengan topping extra dan saus tiram.', image: '/images/ifumie-goreng(2).jpeg', cat: 'Makanan', badge: null },
+            { id: 4, name: 'Ceker Mercon', desc: 'Ceker ayam pedas level tinggi, empuk dan meresap bumbunya.', image: '/images/ceker-mercon.jpeg', cat: 'Cemilan', badge: null },
+            { id: 17, name: 'Perkedel Kentang', desc: 'Isian kentang asli tanpa campuran tepung.', image: '/images/perkedel-kentang.jpeg', cat: 'Cemilan', badge: null },
+            { id: 18, name: 'Sate Kerang', desc: 'Sate kerang bumbu rendang pedas manis, tidak dibakar.', image: '/images/sate-kerang.jpeg', cat: 'Cemilan', badge: null },
+            { id: 19, name: 'Sate Telur Puyuh', desc: 'Sate telur puyuh bumbu sederhana tapi nikmat dan gurih.', image: '/images/sate-telur-puyuh.jpeg', cat: 'Cemilan', badge: null },
+            { id: 29, name: 'Aneka Jus', desc: 'Aneka jus segar kami dibuat dari buah-buahan pilihan : Jus Alpukat, Jus Apel, Jus Buah Naga, Jus Buah Pir, Jus Jeruk, Jus Mangga, Jus Nanas, Jus Wortel.', image: '/images/aneka-jus.jpeg', cat: 'Minuman', badge: null },
             { id: 37, name: 'ES Milo', desc: 'Es Milo dingin, manis, creamy, dan menyegarkan.', image: '/images/es-milo.jpeg', cat: 'Minuman', badge: null },
             { id: 38, name: 'Teh Botol', desc: 'Minuman teh siap saji dengan rasa manis yang pas dan aroma teh yang khas. Disajikan dingin untuk memberikan sensasi segar yang cocok menemani berbagai hidangan atau sebagai pelepas dahaga kapan saja.', image: '/images/teh-botol.jpeg', cat: 'Minuman', badge: null },
             { id: 39, name: 'Teh Manis Dingin', desc: 'Teh manis dingin dengan rasa manis yang pas dan aroma teh yang harum. Disajikan dengan es batu untuk memberikan sensasi segar yang menyegarkan, cocok dinikmati kapan saja sebagai pelepas dahaga.', image: '/images/teh-manis-dingin.jpeg', cat: 'Minuman', badge: null },
-
+            { id: 39, name: 'Kopi Hitam', desc: 'Kopi hitam kami diseduh dari biji kopi pilihan yang menghasilkan aroma khas dan rasa pahit yang tegas namun tetap halus di akhir. Disajikan hangat untuk memberikan sensasi menenangkan sekaligus membangkitkan energi, cocok dinikmati kapan saja bagi pecinta kopi sejati yang menghargai cita rasa autentik tanpa tambahan.', image: '/images/kopi-hitam.jpeg', cat: 'Minuman', badge: null },
           ],
           testimonials: [
             { name: 'Siti Rahma', loc: 'Kota Medan, Sumatera Utara', avatar: '😊', text: 'Soto nya juara banget! Kuahnya kaya rempah, dagingnya lembut. Sudah jadi langganan tetap setiap minggu.' },
-            { name: 'Budi Santoso', loc: 'Perlanaan', avatar: '😄', text: 'Rendangnya bikin nagih! Bumbunya meresap banget. Pengiriman cepat dan makanan masih panas sampai rumah.' },
-            { name: 'Oka', loc: 'Siantar', avatar: '🤩', text: 'Tempat makan favoritku sekarang!' },
+            { name: 'Budi Santoso', loc: 'Perlanaan', avatar: '😄', text: 'Sop nya bikin nagih. Pengiriman cepat dan makanan masih panas sampai rumah.' },
+            { name: 'Widy', loc: 'Siantar', avatar: '🤩', text: 'Tempat makan favoritku sekarang!' },
             { name: 'Ahmad Fauzi', loc: 'Lhokseumawe, Aceh', avatar: '😋', text: 'Ayam gepreknya level tersendiri. Sambal ijonya segar dan nggak terlalu pedas. Cocok buat keluarga.' },
-            { name: 'Rina Marlina', loc: 'Bireuen, Aceh', avatar: '😍', text: 'Porsinya besar, harganya ramah di kantong. Dessert-nya juga unik dan enak banget!' },
-            { name: 'Yusuf Hakim', loc: 'Lhokseumawe, Aceh', avatar: '🙌', text: 'Pelayanannya ramah, makanannya konsisten enak setiap hari. Recommended banget buat yang di Lhokseumawe!' },
+            { name: 'Rina Marlina', loc: 'Bireuen, Aceh', avatar: '😍', text: 'Porsinya besar, harganya ramah di kantong. Cemilan nya juga enak banget!' },
+            { name: 'Yusuf Hakim', loc: 'Perdagangan', avatar: '🙌', text: 'Pelayanannya ramah, makanannya konsisten enak setiap hari. Recommended banget buat yang di Perdagangan!' },
           ],
         };
       },
