@@ -1080,6 +1080,15 @@
       object-fit: cover;
     }
 
+    .kos-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .kos-card.full-width img {
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
     .kos-info {
       padding: 24px;
     }
@@ -1417,7 +1426,7 @@
             <!--<p>Lingkungan yang asri dan sirkulasi udara yang baik.</p>-->
           </div>
         </div>
-        <div class="kos-card">
+        <div class="kos-card full-width">
           <img src="/images/kost.jpeg" alt="Fasilitas Kost">
           <div class="kos-info">
             <h4>Fasilitas Umum</h4>
