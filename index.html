@@ -977,6 +977,154 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ── PROMO MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--warm-white);
+      border-radius: 24px;
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      animation: modal-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modal-in {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--brown-deep);
+      z-index: 10;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .modal-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--brown-deep);
+      margin-bottom: 12px;
+    }
+
+    .modal-body p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* ── KOS DETAIL SECTION ── */
+    .kos-section {
+      padding: 120px 5vw 80px;
+      min-height: 100vh;
+      background: var(--cream);
+    }
+
+    .kos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .kos-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .kos-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .kos-card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    .kos-info {
+      padding: 24px;
+    }
+
+    .kos-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--brown-deep);
+      margin-bottom: 8px;
+    }
+
+    .kos-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .kos-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--amber);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+
+    .btn-kos {
+      background: var(--amber);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-kos:hover {
+      background: var(--brown-light);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 
@@ -985,14 +1133,15 @@
 
     <!-- NAVBAR -->
     <nav class="navbar" :class="{scrolled: scrolled}">
-      <a class="nav-logo" href="#"><span class="logo-dot"></span>Warung Tisya</a>
+      <a class="nav-logo" href="#" @click.prevent="goToWarung()"><span class="logo-dot"></span>Warung Tisya</a>
       <ul class="nav-links">
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#delivery">Delivery</a></li>
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#kontak">Kontak</a></li>
+        <li><a href="#menu" @click.prevent="goToWarung('#menu')">Menu</a></li>
+        <li><a href="#delivery" @click.prevent="goToWarung('#delivery')">Delivery</a></li>
+        <li><a href="#tentang" @click.prevent="goToWarung('#tentang')">Tentang</a></li>
+        <li><a href="#kontak" @click.prevent="goToWarung('#kontak')">Kontak</a></li>
+        <li><a href="#kos" @click.prevent="goToKos" style="color: var(--amber); font-weight: 700;">Kost</a></li>
       </ul>
-      <button class="nav-order-btn" @click="scrollToMenu">Pesan Sekarang</button>
+      <button class="nav-order-btn" @click="goToWarung('#menu')">Pesan Sekarang</button>
       <div class="hamburger" @click="mobileOpen=true">
         <span></span><span></span><span></span>
       </div>
@@ -1001,212 +1150,291 @@
     <!-- MOBILE MENU -->
     <div class="mobile-menu" :class="{open: mobileOpen}">
       <span class="mobile-close" @click="mobileOpen=false">✕</span>
-      <a href="#menu" @click="mobileOpen=false">Menu</a>
-      <a href="#delivery" @click="mobileOpen=false">Delivery</a>
-      <a href="#tentang" @click="mobileOpen=false">Tentang</a>
-      <a href="#kontak" @click="mobileOpen=false">Kontak</a>
+      <a href="#menu" @click.prevent="goToWarung('#menu')">Menu</a>
+      <a href="#delivery" @click.prevent="goToWarung('#delivery')">Delivery</a>
+      <a href="#tentang" @click.prevent="goToWarung('#tentang')">Tentang</a>
+      <a href="#kontak" @click.prevent="goToWarung('#kontak')">Kontak</a>
+      <a href="#kos" @click.prevent="goToKos" style="color: var(--amber);">Kost</a>
     </div>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-bg"></div>
-      <div class="hero-content">
-        <div class="hero-badge">Warung Terpopuler 2026</div>
-        <h1>Cita Rasa <em>Nusantara</em><br>yang Bikin Ketagihan</h1>
-        <p>Nikmati sajian masakan rumahan khas Indonesia yang lezat, segar, dan dibuat dengan cinta. Dari meja dapur
-          kami langsung ke meja makan Anda.</p>
-        <div class="hero-actions">
-          <a href="#menu" class="btn-primary">Lihat Menu</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-num">20+</div>
-            <div class="stat-label">Menu pilihan</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">4.9★</div>
-            <div class="stat-label">Rating pelanggan</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">5000+</div>
-            <div class="stat-label">Pelanggan puas</div>
-          </div>
+    <!-- PROMO MODAL -->
+    <div class="modal-overlay" v-if="showPromo" @click.self="showPromo=false">
+      <div class="modal-content">
+        <span class="modal-close" @click="showPromo=false">✕</span>
+        <img src="/images/tampak-depan-kamar-kos.jpeg" class="modal-img" alt="Promo Kost">
+        <div class="modal-body">
+          <h3>Butuh Kost Nyaman?</h3>
+          <p>Kami juga menyediakan kamar kost dengan fasilitas lengkap dan lokasi strategis hanya dengan 700k/Bulan. Yuk
+            cek detailnya!</p>
+          <button class="btn-kos" @click="goToKos">Lihat Detail Kost</button>
         </div>
       </div>
-      <div class="hero-visual">
-        <div style="position:relative;">
-          <div class="hero-plate">🍛</div>
-          <div class="floating-pill pill-1">🌿 Bahan Segar</div>
-          <div class="floating-pill pill-2">⚡ Cepat Saji</div>
-          <div class="floating-pill pill-3">❤️ Higienis</div>
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <!-- FEATURES -->
-    <section id="tentang">
-      <div class="section-header centered">
-        <div class="section-label">Mengapa Warung Tisya</div>
-        <h2 class="section-title">Keistimewaan Kami</h2>
-        <p class="section-sub">Kami berkomitmen menghadirkan pengalaman makan yang tak terlupakan dengan bahan-bahan
-          pilihan terbaik.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card" v-for="f in features" :key="f.icon">
-          <div class="feature-icon">{{f.icon}}</div>
-          <h3>{{f.title}}</h3>
-          <p>{{f.desc}}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- DELIVERY ONLINE -->
-    <section id="delivery" class="delivery-section">
-      <div class="delivery-inner">
-        <div class="delivery-icon-wrap">
-          <div class="delivery-icon">🛵</div>
-        </div>
-        <div class="delivery-content">
-          <div class="section-label" style="margin-bottom:8px;">Pesan Antar</div>
-          <h2 class="section-title" style="margin-bottom:12px;">Delivery Online</h2>
-          <p class="delivery-desc">
-            Khusus yang mau pesan antar makanan kami, bisa hubungi salah satu kurir kami di bawah ini ya kak!
-            Ongkir ditanggung pembeli 🙏
-          </p>
-
-          <div class="courier-list">
-            <a href="https://wa.me/6285745717134" target="_blank" class="courier-card">
-              <div class="courier-avatar">🧑‍🦱</div>
-              <div class="courier-info">
-                <div class="courier-name">Bang Bayu</div>
-                <div class="courier-phone">+62 857-4571-7134</div>
-              </div>
-              <div class="courier-wa"><span>💬</span> WhatsApp</div>
-            </a>
-            <a href="https://wa.me/6282163394041" target="_blank" class="courier-card">
-              <div class="courier-avatar">👨</div>
-              <div class="courier-info">
-                <div class="courier-name">Bang Eki</div>
-                <div class="courier-phone">+62 821-6339-4041</div>
-              </div>
-              <div class="courier-wa"><span>💬</span> WhatsApp</div>
-            </a>
-            <a href="https://wa.me/6281263703625" target="_blank" class="courier-card">
-              <div class="courier-avatar">🧔</div>
-              <div class="courier-info">
-                <div class="courier-name">Bang Adi</div>
-                <div class="courier-phone">+62 812-6370-3625</div>
-              </div>
-              <div class="courier-wa"><span>💬</span> WhatsApp</div>
-            </a>
-            <a href="https://wa.me/628950392929" target="_blank" class="courier-card">
-              <div class="courier-avatar">👦</div>
-              <div class="courier-info">
-                <div class="courier-name">Bang Janri</div>
-                <div class="courier-phone">+62 895-0392-9293</div>
-              </div>
-              <div class="courier-wa"><span>💬</span> WhatsApp</div>
-            </a>
+    <div v-if="currentPage === 'warung'">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-badge">Warung Terpopuler Sejak 2018</div>
+          <h1>Cita Rasa <em>Nusantara</em><br>yang Bikin Ketagihan</h1>
+          <p>Nikmati sajian masakan rumahan khas Indonesia yang lezat, segar, dan dibuat dengan cinta. Dari meja dapur
+            kami langsung ke meja makan Anda.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn-primary" @click.prevent="goToWarung('#menu')">Lihat Menu</a>
           </div>
-
-          <a href="https://wa.me/p/26324209910571686/6281377115707" target="_blank" class="delivery-wa-btn">
-            🛍️ Lihat Item di WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENU -->
-    <section id="menu" style="background: var(--amber-pale);">
-      <div class="section-header">
-        <div class="section-label">Menu Unggulan</div>
-        <h2 class="section-title">Pilihan Menu Hari Ini</h2>
-        <p class="section-sub">Temukan sajian favorit Anda dari koleksi menu lengkap kami.</p>
-      </div>
-      <div class="cat-tabs">
-        <button v-for="cat in categories" :key="cat" class="cat-tab" :class="{active: activeCategory===cat}"
-          @click="activeCategory=cat">{{cat}}</button>
-      </div>
-      <div class="menu-grid">
-        <div class="menu-card" v-for="item in filteredMenu" :key="item.id">
-          <div class="card-img">
-            <img :src="item.image" :alt="item.name">
-            <span v-if="item.badge" class="card-badge"
-              :class="{ 'badge-new': item.badge==='Baru', 'best-seller': item.badge==='Best Seller', 'badge-spesial': item.badge==='Spesial' }">
-              <span v-if="item.badge==='Best Seller'">🔥</span>
-              <span v-if="item.badge==='Spesial'">⭐</span>
-              {{item.badge}}
-            </span>
-          </div>
-          <div class="card-body">
-            <div class="card-name">{{item.name}}</div>
-            <div class="card-desc">{{item.desc}}</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="testimonials" id="ulasan">
-      <div class="section-header centered">
-        <div class="section-label">Kata Pelanggan</div>
-        <h2 class="section-title">Mereka Sudah Mencoba</h2>
-        <p class="section-sub">Ribuan pelanggan telah mempercayakan momen makan siang dan makan malam mereka kepada
-          kami.</p>
-      </div>
-      <div class="testi-grid">
-        <div class="testi-card" v-for="t in testimonials" :key="t.name">
-          <div class="testi-stars">★★★★★</div>
-          <div class="testi-text">"{{t.text}}"</div>
-          <div class="testi-author">
-            <div class="testi-avatar">{{t.avatar}}</div>
-            <div>
-              <div class="testi-name">{{t.name}}</div>
-              <div class="testi-loc">{{t.loc}}</div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">20+</div>
+              <div class="stat-label">Menu pilihan</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Rating pelanggan</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">5000+</div>
+              <div class="stat-label">Pelanggan puas</div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CONTACT / FOOTER -->
-    <section class="contact-section" id="kontak">
-      <div class="contact-grid">
-        <div class="contact-brand">
-          <div class="brand-name">Warung Tisya</div>
-          <p>Menyajikan cita rasa rumahan khas Nusantara sejak 2018. Kami percaya bahwa makanan yang baik adalah makanan
-            yang dibuat dengan bahan segar dan penuh kasih sayang.</p>
-          <div class="socials">
-            <div class="social-btn">📸</div>
-            <div class="social-btn">🐦</div>
-            <div class="social-btn">💬</div>
-            <div class="social-btn">▶️</div>
+        <div class="hero-visual">
+          <div style="position:relative;">
+            <div class="hero-plate">🍛</div>
+            <div class="floating-pill pill-1">🌿 Bahan Segar</div>
+            <div class="floating-pill pill-2">⚡ Cepat Saji</div>
+            <div class="floating-pill pill-3">❤️ Higienis</div>
           </div>
         </div>
-        <div class="contact-col">
-          <h4>Navigasi</h4>
-          <ul>
-            <li><a href="#menu">Menu Kami</a></li>
-            <li><a href="#ulasan">Ulasan</a></li>
-            <li><a href="#tentang">Tentang Kami</a></li>
-          </ul>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="tentang">
+        <div class="section-header centered">
+          <div class="section-label">Mengapa Warung Tisya</div>
+          <h2 class="section-title">Keistimewaan Kami</h2>
+          <p class="section-sub">Kami berkomitmen menghadirkan pengalaman makan yang tak terlupakan dengan bahan-bahan
+            pilihan terbaik.</p>
         </div>
-        <div class="contact-col">
-          <h4>Kontak</h4>
-          <ul>
-            <li>📍 Depan Masjid Agung Al-Munawwarah Perdagangan</li>
-            <li>📞 <a href="tel:+6285262379255">+62 852-6237-9255</a></li>
-            <li>📍 10 Meter Sebelah Kanan Alfamart Perdagangan 2</li>
-            <li>📞 <a href="tel:+6281377115707">+62 813-7711-5707</a></li>
-            <li>🕙 Buka: 10.00 – 22.00 WIB</li>
-          </ul>
+        <div class="features-grid">
+          <div class="feature-card" v-for="f in features" :key="f.icon">
+            <div class="feature-icon">{{f.icon}}</div>
+            <h3>{{f.title}}</h3>
+            <p>{{f.desc}}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DELIVERY ONLINE -->
+      <section id="delivery" class="delivery-section">
+        <div class="delivery-inner">
+          <div class="delivery-icon-wrap">
+            <div class="delivery-icon">🛵</div>
+          </div>
+          <div class="delivery-content">
+            <div class="section-label" style="margin-bottom:8px;">Pesan Antar</div>
+            <h2 class="section-title" style="margin-bottom:12px;">Delivery Online</h2>
+            <p class="delivery-desc">
+              Khusus yang mau pesan antar makanan kami, bisa hubungi salah satu kurir kami di bawah ini ya kak!
+              Ongkir ditanggung pembeli 🙏
+            </p>
+
+            <div class="courier-list">
+              <a href="https://wa.me/6285745717134" target="_blank" class="courier-card">
+                <div class="courier-avatar">🧑‍🦱</div>
+                <div class="courier-info">
+                  <div class="courier-name">Bang Bayu</div>
+                  <div class="courier-phone">+62 857-4571-7134</div>
+                </div>
+                <div class="courier-wa"><span>💬</span> WhatsApp</div>
+              </a>
+              <a href="https://wa.me/6282163394041" target="_blank" class="courier-card">
+                <div class="courier-avatar">👨</div>
+                <div class="courier-info">
+                  <div class="courier-name">Bang Eki</div>
+                  <div class="courier-phone">+62 821-6339-4041</div>
+                </div>
+                <div class="courier-wa"><span>💬</span> WhatsApp</div>
+              </a>
+              <a href="https://wa.me/6281263703625" target="_blank" class="courier-card">
+                <div class="courier-avatar">🧔</div>
+                <div class="courier-info">
+                  <div class="courier-name">Bang Adi</div>
+                  <div class="courier-phone">+62 812-6370-3625</div>
+                </div>
+                <div class="courier-wa"><span>💬</span> WhatsApp</div>
+              </a>
+              <a href="https://wa.me/628950392929" target="_blank" class="courier-card">
+                <div class="courier-avatar">👦</div>
+                <div class="courier-info">
+                  <div class="courier-name">Bang Janri</div>
+                  <div class="courier-phone">+62 895-0392-9293</div>
+                </div>
+                <div class="courier-wa"><span>💬</span> WhatsApp</div>
+              </a>
+              <a href="https://wa.me/6281218224105" target="_blank" class="courier-card">
+                <div class="courier-avatar">👦</div>
+                <div class="courier-info">
+                  <div class="courier-name">Gojek</div>
+                  <div class="courier-name">Perdagangan</div>
+                  <div class="courier-phone">+62 812-1822-4105</div>
+                </div>
+                <div class="courier-wa"><span>💬</span> WhatsApp</div>
+              </a>
+            </div>
+            <a href="https://wa.me/p/26324209910571686/6281377115707" target="_blank" class="delivery-wa-btn">
+              🛍️ Lihat Item di WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="menu" style="background: var(--amber-pale);">
+        <div class="section-header">
+          <div class="section-label">Menu Unggulan</div>
+          <h2 class="section-title">Pilihan Menu Hari Ini</h2>
+          <p class="section-sub">Temukan sajian favorit Anda dari koleksi menu lengkap kami.</p>
+        </div>
+        <div class="cat-tabs">
+          <button v-for="cat in categories" :key="cat" class="cat-tab" :class="{active: activeCategory===cat}"
+            @click="activeCategory=cat">{{cat}}</button>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-card" v-for="item in filteredMenu" :key="item.id">
+            <div class="card-img">
+              <img :src="item.image" :alt="item.name">
+              <span v-if="item.badge" class="card-badge"
+                :class="{ 'badge-new': item.badge==='Baru', 'best-seller': item.badge==='Best Seller', 'badge-spesial': item.badge==='Spesial' }">
+                <span v-if="item.badge==='Best Seller'">🔥</span>
+                <span v-if="item.badge==='Spesial'">⭐</span>
+                {{item.badge}}
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">{{item.name}}</div>
+              <div class="card-desc">{{item.desc}}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="testimonials" id="ulasan">
+        <div class="section-header centered">
+          <div class="section-label">Kata Pelanggan</div>
+          <h2 class="section-title">Mereka Sudah Mencoba</h2>
+          <p class="section-sub">Ribuan pelanggan telah mempercayakan momen makan siang dan makan malam mereka kepada
+            kami.</p>
+        </div>
+        <div class="testi-grid">
+          <div class="testi-card" v-for="t in testimonials" :key="t.name">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-text">"{{t.text}}"</div>
+            <div class="testi-author">
+              <div class="testi-avatar">{{t.avatar}}</div>
+              <div>
+                <div class="testi-name">{{t.name}}</div>
+                <div class="testi-loc">{{t.loc}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / FOOTER -->
+      <section class="contact-section" id="kontak">
+        <div class="contact-grid">
+          <div class="contact-brand">
+            <div class="brand-name">Warung Tisya</div>
+            <p>Menyajikan cita rasa rumahan khas Nusantara sejak 2018. Kami percaya bahwa makanan yang baik adalah
+              makanan
+              yang dibuat dengan bahan segar dan penuh kasih sayang.</p>
+            <div class="socials">
+              <div class="social-btn">📸</div>
+              <div class="social-btn">🐦</div>
+              <div class="social-btn">💬</div>
+              <div class="social-btn">▶️</div>
+            </div>
+          </div>
+          <div class="contact-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="#menu" @click.prevent="goToWarung('#menu')">Menu Kami</a></li>
+              <li><a href="#ulasan" @click.prevent="goToWarung('#ulasan')">Ulasan</a></li>
+              <li><a href="#tentang" @click.prevent="goToWarung('#tentang')">Tentang Kami</a></li>
+            </ul>
+          </div>
+          <div class="contact-col">
+            <h4>Kontak</h4>
+            <ul>
+              <li>📍 Depan Masjid Agung Al-Munawwarah Perdagangan</li>
+              <li>📞 <a href="tel:+6285262379255">+62 852-6237-9255</a></li>
+              <li>📍 10 Meter Sebelah Kanan Alfamart Perdagangan 2</li>
+              <li>📞 <a href="tel:+6281377115707">+62 813-7711-5707</a></li>
+              <li>🕙 Buka: 10.00 – 22.00 WIB</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Warung Tisya - Developer by Nur Fadilah Zulfi</p>
+          <p>Perdagangan, Kabupaten Simalungun</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- KOS DETAIL PAGE -->
+    <div v-if="currentPage === 'kos'" class="kos-section">
+      <div class="section-header centered">
+        <div class="kos-back-btn" @click="goToWarung()">
+          <span>←</span> Kembali ke Warung
+        </div>
+        <div class="section-label">Informasi Kost</div>
+        <h2 class="section-title">Kost Eksklusif Tisya</h2>
+        <p class="section-sub">Tersedia kamar kost nyaman dengan fasilitas lengkap, berlokasi strategis dekat dengan
+          KEK Sei Mangkei.</p>
+      </div>
+
+      <div class="kos-grid">
+        <div class="kos-card">
+          <img src="/images/tampak-depan-kamar-kos.jpeg" alt="Tampak Depan">
+          <div class="kos-info">
+            <h4>Tampak Depan</h4>
+            <!-- <p>Akses mudah dan area parkir yang aman untuk kendaraan Anda.</p>-->
+          </div>
+        </div>
+        <div class="kos-card">
+          <img src="/images/kamar-kos.jpeg" alt="Detail Kamar">
+          <div class="kos-info">
+            <h4>Interior Kamar</h4>
+            <p>Kamar bersih, rapi, dan sudah dilengkapi dengan tempat tidur serta lemari.</p>
+          </div>
+        </div>
+        <div class="kos-card">
+          <img src="/images/tampak-samping-kos.jpeg" alt="Tampak Samping">
+          <div class="kos-info">
+            <h4>Area Samping</h4>
+            <!--<p>Lingkungan yang asri dan sirkulasi udara yang baik.</p>-->
+          </div>
+        </div>
+        <div class="kos-card">
+          <img src="/images/kost.jpeg" alt="Fasilitas Kost">
+          <div class="kos-info">
+            <h4>Fasilitas Umum</h4>
+            <p>Dilengkapi dengan fasilitas pendukung untuk kenyamanan tinggal Anda.</p>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 Warung Tisya - Developer by Nur Fadilah Zulfi</p>
-        <p>Perdagangan, Kabupaten Simalungun</p>
+
+      <div class="section-header centered" style="margin-top: 60px;">
+        <h3>Tertarik Menginap?</h3>
+        <p class="section-sub" style="margin-bottom: 24px;">Hubungi kami sekarang untuk informasi ketersediaan kamar dan
+          harga terbaik.</p>
+        <a href="https://wa.me/6281377115707" target="_blank" class="delivery-wa-btn">
+          💬 Hubungi via WhatsApp
+        </a>
       </div>
-    </section>
+    </div>
 
   </div>
 
@@ -1215,6 +1443,8 @@
     createApp({
       data() {
         return {
+          showPromo: true,
+          currentPage: 'warung',
           scrolled: false,
           mobileOpen: false,
           activeCategory: 'Semua',
@@ -1226,21 +1456,21 @@
             { icon: '💳', title: 'Bayar Apa Saja', desc: 'Menerima semua metode pembayaran: QRIS, transfer bank, e-wallet, dan tunai.' },
           ],
           menu: [
-            { id: 24, name: 'Soto Kambing', desc: 'Soto kambing khas Nusantara dengan kuah santan nan gurih dan kaya rempah, dimasak perlahan untuk menghasilkan rasa yang dalam dan aromatik. Potongan daging kambing yang empuk dipadukan dengan kaldu bening berbumbu khas medan, disajikan bersama irisan tomat segar, daun bawang, seledri, serta taburan bawang goreng yang harum. Dilengkapi perasan jeruk nipis dan sambal untuk sensasi rasa yang lebih segar dan menggugah selera.', image: '/images/soto-kambing.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 24, name: 'Soto Kambing', desc: 'Soto kambing khas Nusantara dengan kuah santan nan gurih dan kaya rempah, dimasak perlahan untuk menghasilkan rasa yang dalam dan aromatik. Potongan daging kambing yang empuk dipadukan dengan bumbu khas medan, disajikan bersama irisan tomat segar, daun bawang, seledri, serta taburan bawang goreng yang harum. Dilengkapi perasan jeruk nipis dan sambal untuk sensasi rasa yang lebih segar dan menggugah selera.', image: '/images/soto-kambing.jpeg', cat: 'Makanan', badge: 'Best Seller' },
             { id: 27, name: 'Soto Ayam', desc: 'Soto ayam dengan kuah santan bumbu kuning khas medan', image: '/images/soto-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 28, name: 'Soto Lembu', desc: 'Soto lembu dengan kuah bening gurih hasil racikan rempah pilihan, dimasak perlahan untuk menghasilkan cita rasa yang dalam dan kaya. Potongan daging sapi empuk dipadukan dengan soun, kol, irisan tomat, dan taburan bawang goreng yang harum. Disajikan hangat dengan perasan jeruk nipis dan sambal untuk menambah kesegaran dan kelezatan.', image: '/images/soto-lembu.jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 20, name: 'Sop Ayam', desc: 'Sup ayam hangat dengan sayuran segar dan kaldu bening yang gurih.', image: '/images/sop-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 21, name: 'Sop Kambing', desc: 'Sup kambing dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-kambing.jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 22, name: 'Sop Sapi(LEMBU)', desc: 'Sup sapi(lembu) dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-sapi.jpeg', cat: 'Makanan', badge: 'Best Seller' },
-            { id: 23, name: 'Sop Stengkel Lembu', desc: 'Sop stengkel lembu dimasak dengan kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-stengkel-lembu.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 28, name: 'Soto Lembu', desc: 'Soto lembu dengan kuah bening gurih hasil racikan rempah pilihan, dimasak perlahan untuk menghasilkan cita rasa yang dalam dan kaya. Potongan daging sapi empuk dipadukan dengan soto kuah santan.', image: '/images/soto-lembu.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 20, name: 'Sop Ayam', desc: 'Sup ayam hangat dengan sayuran segar dan kuah bening yang gurih.', image: '/images/sop-ayam.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 21, name: 'Sop Kambing', desc: 'Sup kambing dimasak dengan kuah kuah kaldu bening yang kaya rempah dan gurih.', image: '/images/sop-kambing.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 22, name: 'Sop Sapi(LEMBU)', desc: 'Sup sapi(lembu) dimasak dengan kuah  bening yang kaya rempah dan gurih.', image: '/images/sop-sapi.jpeg', cat: 'Makanan', badge: 'Best Seller' },
+            { id: 23, name: 'Sop Stengkel Lembu', desc: 'Sop stengkel lembu dimasak dengan kuah bening yang kaya rempah dan gurih.', image: '/images/sop-stengkel-lembu.jpeg', cat: 'Makanan', badge: 'Best Seller' },
             { id: 1, name: 'Ayam Pecak', desc: 'Ayam goreng dengan bumbu pecak pedas khas yang kaya rempah.', image: '/images/ayam-pecak.jpeg', cat: 'Makanan', badge: null },
             { id: 2, name: 'Ayam Penyet', desc: 'Ayam goreng dipenyet dengan sambal terasi dan lalapan segar.', image: '/images/ayam-penyet.jpeg', cat: 'Makanan', badge: null },
-            { id: 25, name: 'Tongseng Ayam', desc: 'Tongseng ayam dengan kuah santan kental berbumbu rempah yang meresap sempurna ke dalam daging ayam. Rasanya gurih, manis, dan sedikit pedas, dipadukan dengan kol renyah dan tomat segar yang bikin setiap suapan makin nikmat. Hangat, kaya rasa, dan bikin nagih dari suapan pertama.', image: '/images/tongseng-ayam.jpeg', cat: 'Makanan', badge: null },
-            { id: 26, name: 'Tongseng Daging Lembu dan Kambing', desc: 'Tongseng lembu dan kambing dengan kuah santan gurih kaya rempah, dimasak hingga daging empuk dan bumbu meresap sempurna. Dipadukan dengan kol dan tomat segar, menghasilkan rasa manis, gurih, dan sedikit pedas yang seimbang. Disajikan hangat dengan taburan bawang goreng yang harum dan menggugah selera.', image: '/images/tongseng(daging-lembu&kambing).jpeg', cat: 'Makanan', badge: null },
+            { id: 25, name: 'Tongseng Ayam', desc: 'Tongseng ayam dengan kuah kental berbumbu rempah. Hangat, kaya rasa, bikin nagih dari suapan pertama.', image: '/images/tongseng-ayam.jpeg', cat: 'Makanan', badge: null },
+            { id: 26, name: 'Tongseng Daging Lembu dan Kambing', desc: 'Tongseng lembu dan kambing dengan kuah kental berbumbu rempah. Hangat dan kaya rasa yang bikin nagih dari suapan pertama.', image: '/images/tongseng(daging-lembu&kambing).jpeg', cat: 'Makanan', badge: null },
             { id: 11, name: 'Kari Kambing', desc: 'Daging kambing empuk dalam kuah kari kuning kaya rempah pilihan.', image: '/images/kari-kambing.jpeg', cat: 'Makanan', badge: null },
             { id: 5, name: 'Gulai Babat', desc: 'Babat sapi dimasak dengan kuah gulai santan kental dan rempah.', image: '/images/gulai-babat(daging).jpeg', cat: 'Makanan', badge: null },
             { id: 8, name: 'Ikan Nila Goreng', desc: 'Ikan nila segar digoreng garing, disajikan dengan sambal dan lalapan.', image: '/images/ikan-nila-goreng.jpeg', cat: 'Makanan', badge: null },
-            { id: 3, name: 'Bakso', desc: 'Bakso sapi kenyal dalam kuah kaldu gurih dengan mie dan tahu.', image: '/images/bakso.jpeg', cat: 'Makanan', badge: null },
+            { id: 3, name: 'Bakso', desc: 'Bakso sapi kenyal dalam kuah kaldu kaya rempah.', image: '/images/bakso.jpeg', cat: 'Makanan', badge: null },
             { id: 13, name: 'Mieso Ayam', desc: 'Mieso kuah dengan ayam suwir lembut dan bumbu rempah khas.', image: '/images/mieso-ayam.jpeg', cat: 'Makanan', badge: null },
             { id: 14, name: 'Mieso Bakso', desc: 'Mieso kuah hangat dengan bakso sapi kenyal dan taburan bawang goreng.', image: '/images/mieso-bakso.jpeg', cat: 'Makanan', badge: null },
             { id: 12, name: 'Mie Ayam Bakso', desc: 'Mie ayam kenyal dengan topping bakso sapi dan kuah kaldu hangat.', image: '/images/mie-ayam-bakso.jpeg', cat: 'Makanan', badge: null },
@@ -1252,7 +1482,7 @@
             { id: 7, name: 'Ifumie Goreng Spesial', desc: 'Versi spesial ifumie goreng dengan topping extra dan saus tiram.', image: '/images/ifumie-goreng(2).jpeg', cat: 'Makanan', badge: null },
             { id: 4, name: 'Ceker Mercon', desc: 'Ceker ayam pedas level tinggi, empuk dan meresap bumbunya.', image: '/images/ceker-mercon.jpeg', cat: 'Cemilan', badge: null },
             { id: 17, name: 'Perkedel Kentang', desc: 'Isian kentang asli tanpa campuran tepung.', image: '/images/perkedel-kentang.jpeg', cat: 'Cemilan', badge: null },
-            { id: 18, name: 'Sate Kerang', desc: 'Sate kerang bumbu rendang pedas manis, tidak dibakar.', image: '/images/sate-kerang.jpeg', cat: 'Cemilan', badge: null },
+            { id: 18, name: 'Sate Kerang', desc: 'Sate kerang bumbu rendang pedas manis.', image: '/images/sate-kerang.jpeg', cat: 'Cemilan', badge: null },
             { id: 19, name: 'Sate Telur Puyuh', desc: 'Sate telur puyuh bumbu sederhana tapi nikmat dan gurih.', image: '/images/sate-telur-puyuh.jpeg', cat: 'Cemilan', badge: null },
             { id: 29, name: 'Aneka Jus', desc: 'Aneka jus segar kami dibuat dari buah-buahan pilihan : Jus Alpukat, Jus Apel, Jus Buah Naga, Jus Buah Pir, Jus Jeruk, Jus Mangga, Jus Nanas, Jus Wortel.', image: '/images/aneka-jus.jpeg', cat: 'Minuman', badge: null },
             { id: 37, name: 'ES Milo', desc: 'Es Milo dingin, manis, creamy, dan menyegarkan.', image: '/images/es-milo.jpeg', cat: 'Minuman', badge: null },
@@ -1278,6 +1508,24 @@
       },
       methods: {
         scrollToMenu() { document.getElementById('menu').scrollIntoView({ behavior: 'smooth' }); },
+        goToKos() {
+          this.currentPage = 'kos';
+          this.showPromo = false;
+          this.mobileOpen = false;
+          window.scrollTo(0, 0);
+        },
+        goToWarung(hash) {
+          this.currentPage = 'warung';
+          this.mobileOpen = false;
+          if (hash) {
+            setTimeout(() => {
+              const el = document.querySelector(hash);
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+          } else {
+            window.scrollTo(0, 0);
+          }
+        }
       },
       mounted() {
         window.addEventListener('scroll', () => { this.scrolled = window.scrollY > 40; });
